@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nusa Cendana Grup</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+overflow:hidden;
+color:white;
+background:#062b1f;
+}
+
+/* SLIDE */
+.slide{
+position:absolute;
+width:100%;
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:40px;
+opacity:0;
+transform:translateX(100%);
+transition:all 0.8s ease;
+}
+
+.slide.active{
+opacity:1;
+transform:translateX(0);
+}
+
+/* EMERALD + GOLD GRADIENT */
+.slide:nth-of-type(1){background:linear-gradient(135deg,#062b1f,#0f5132,#c6a700);}
+.slide:nth-of-type(2){background:linear-gradient(135deg,#0b3d2e,#146c43,#d4af37);}
+.slide:nth-of-type(3){background:linear-gradient(135deg,#0f5132,#198754,#ffd700);}
+.slide:nth-of-type(4){background:linear-gradient(135deg,#0b3d2e,#14532d,#c6a700);}
+.slide:nth-of-type(5){background:linear-gradient(135deg,#062b1f,#0f5132,#ffd700);}
+.slide:nth-of-type(6){background:linear-gradient(135deg,#0b3d2e,#198754,#d4af37);}
+
+h1{
+font-size:55px;
+margin-bottom:20px;
+color:#ffd700;
+text-shadow:0 0 15px rgba(255,215,0,0.7);
+}
+
+h2{
+font-size:38px;
+margin-bottom:20px;
+color:#ffd700;
+text-shadow:0 0 10px rgba(255,215,0,0.6);
+}
+
+h3{
+margin-bottom:10px;
+color:#ffd700;
+}
+
+p{
+line-height:1.7;
+max-width:800px;
+}
+
+.card{
+background:rgba(255,255,255,0.07);
+padding:30px;
+border-radius:20px;
+backdrop-filter:blur(15px);
+box-shadow:0 15px 40px rgba(0,0,0,0.6);
+margin:15px 0;
+max-width:800px;
+width:100%;
+border:1px solid rgba(255,215,0,0.5);
+}
+
+/* MENU */
+.hamburger{
+position:fixed;
+top:25px;
+right:30px;
+width:30px;
+height:22px;
+cursor:pointer;
+z-index:1001;
+}
+
+.hamburger span{
+display:block;
+height:4px;
+background:#ffd700;
+margin:5px 0;
+transition:0.4s;
+box-shadow:0 0 8px rgba(255,215,0,0.8);
+}
+
+.hamburger.active span:nth-child(1){
+transform:rotate(45deg) translate(5px,5px);
+}
+.hamburger.active span:nth-child(2){
+opacity:0;
+}
+.hamburger.active span:nth-child(3){
+transform:rotate(-45deg) translate(6px,-6px);
+}
+
+.sidebar{
+position:fixed;
+top:0;
+right:-300px;
+width:300px;
+height:100%;
+background:#062b1f;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+gap:30px;
+transition:0.5s;
+z-index:1000;
+}
+
+.sidebar a{
+color:#ffd700;
+font-size:22px;
+text-decoration:none;
+cursor:pointer;
+transition:0.3s;
+}
+
+.sidebar a:hover{
+color:white;
+transform:translateX(-5px);
+}
+
+.sidebar.active{
+right:0;
+}
+
+.overlay{
+position:fixed;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.6);
+opacity:0;
+pointer-events:none;
+transition:0.4s;
+}
+
+.overlay.active{
+opacity:1;
+pointer-events:all;
+}
+</style>
+</head>
+
+<body>
+
+<div class="hamburger" onclick="toggleMenu()" id="hamburger">
+<span></span>
+<span></span>
+<span></span>
+</div>
+
+<div class="sidebar" id="sidebar">
+<a onclick="showSlide(0)">Home</a>
+<a onclick="showSlide(1)">Identitas</a>
+<a onclick="showSlide(2)">Deskripsi</a>
+<a onclick="showSlide(3)">Produk</a>
+<a onclick="showSlide(4)">Lowongan</a>
+<a onclick="showSlide(5)">Contact</a>
+</div>
+
+<div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+
+<div class="slide active">
+<h1>Nusa Cendana Grup</h1>
+<p>Membangun Masa Depan Bersama</p>
+</div>
+
+<div class="slide">
+<h2>Identitas Perusahaan</h2>
+<div class="card">
+<p style="font-size:28px;font-weight:bold;">PT Nusa Cendana</p>
+<p>Jalan Delima No. 76 Jakarta Pusat</p>
+</div>
+</div>
+
+<div class="slide">
+<h2>Deskripsi Perusahaan</h2>
+<div class="card">
+<p>
+PT Nusa Cendana adalah perusahaan penghasil berbagai produk seperti alat tulis kantor,
+makanan, minuman, kebutuhan rumah tangga dan pemeliharaan kesehatan diri.
+Perusahaan yang berlokasi di Jakarta Pusat ini selalu menghadirkan produk terkini
+sesuai dengan tren dengan menetapkan standar tinggi terhadap barang yang diproduksi.
+</p>
+</div>
+</div>
+
+<div class="slide">
+<h2>Produk Kami</h2>
+<div class="card">
+<p>
+Alat tulis kantor, makanan, minuman, kebutuhan rumah tangga,
+serta produk kesehatan dengan standar kualitas tinggi.
+</p>
+</div>
+</div>
+
+<!-- LOWONGAN PEKERJAAN -->
+<div class="slide">
+<h2>Lowongan Pekerjaan</h2>
+
+<div class="card">
+<h3>Manajer Umum</h3>
+<p>
+• Pendidikan minimal D3/S1 Manajemen / Administrasi Bisnis / Keuangan<br>
+• Memahami manajemen dan organisasi perusahaan<br>
+• Memiliki kemampuan komunikasi dan kepemimpinan yang baik<br>
+• Teliti, bertanggung jawab, dan berorientasi pada target<br>
+• Mampu bekerja dalam tim maupun individu<br>
+• Dapat mengoperasikan Microsoft Office
+</p>
+</div>
+
+<div class="card">
+<h3>Staf Administrasi & Personalia</h3>
+<p>
+• Pendidikan minimal D3 Administrasi Bisnis / Sekretaris / Manajemen<br>
+• Memahami prosedur administrasi dan tata naskah dinas<br>
+• Memahami proses rekrutmen dan absensi<br>
+• Teliti, rapi, dan memiliki etika komunikasi yang baik<br>
+• Dapat mengoperasikan Microsoft Office
+</p>
+</div>
+
+<div class="card">
+<h3>Staf Pemasaran & Persediaan</h3>
+<p>
+• Pendidikan minimal D3 Manajemen / Administrasi Bisnis<br>
+• Memahami konsep pemasaran dan pelayanan pelanggan<br>
+• Menguasai pengelolaan stok dan distribusi barang<br>
+• Memahami prinsip komunikasi bisnis<br>
+• Inisiatif, persuasif, dan responsif terhadap kebutuhan pelanggan
+</p>
+</div>
+
+<div class="card">
+<h3>Staf Keuangan</h3>
+<p>
+• Pendidikan minimal D3 Akuntansi / Keuangan<br>
+• Memahami dasar akuntansi dan pencatatan transaksi<br>
+• Mampu membuat laporan keuangan sederhana<br>
+• Teliti, jujur, dan bertanggung jawab<br>
+• Menjaga kerahasiaan data keuangan perusahaan
+</p>
+</div>
+
+</div>
+
+<div class="slide">
+<h2>Hubungi Kami</h2>
+<div class="card">
+<p>Email: nusacendana.office@gmail.com</p>
+<p>Telepon: 0812-3456-7890</p>
+</div>
+</div>
+
+<script>
+const slides=document.querySelectorAll(".slide");
+let current=0;
+
+function showSlide(index){
+slides[current].classList.remove("active");
+slides[index].classList.add("active");
+current=index;
+toggleMenu();
+}
+
+function toggleMenu(){
+document.getElementById("sidebar").classList.toggle("active");
+document.getElementById("overlay").classList.toggle("active");
+document.getElementById("hamburger").classList.toggle("active");
+}
+</script>
+
+</body>
+</html>
